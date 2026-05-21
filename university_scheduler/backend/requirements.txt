@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart
+# ortools  # Uncomment if using Python 3.8-3.12

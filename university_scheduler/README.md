@@ -1,57 +1,95 @@
-# University Timetable Scheduler
+# University Scheduler — Timetable Management System
 
-A full-stack application for automated university timetable generation using Flutter and Python.
+> 🇫🇷 [Version française ci-dessous](#-version-française)
 
-## Architecture
-- **Frontend**: Flutter (Mobile/Web/Desktop)
-- **Backend**: Python FastAPI
-- **Algorithm**: Google OR-Tools (Constraint Programming)
+## 🇬🇧 English
 
-## Prerequisites
-- Flutter SDK (3.0+)
-- Python (3.8+)
-- Pip
+### Overview
 
-## Setup Instructions
+University Scheduler is a timetable scheduling application with a Flutter frontend and Python backend. It handles course scheduling, room allocation, professor assignments, and generates conflict-free timetables with PDF export capabilities.
 
-### 1. Backend Setup (Python)
+### Features
+
+- **Timetable Generation**: Automated conflict-free schedule creation
+- **Course Management**: Add courses, professors, and rooms
+- **Room Allocation**: Smart room assignment based on capacity
+- **PDF Export**: Generate printable timetable PDFs
+- **Color Coding**: Visual course differentiation (flutter_colorpicker)
+- **Form Validation**: Robust input validation (flutter_form_builder)
+- **Backend API**: Python backend for scheduling algorithms
+
+### Tech Stack
+
+| Component | Technology |
+|-----------|-----------|
+| Frontend | Flutter (Dart) |
+| Backend | Python |
+| State Management | Provider |
+| Forms | flutter_form_builder |
+| PDF Export | pdf + printing |
+| API | HTTP package |
+| Data Models | json_serializable + equatable |
+
+### Getting Started
 
 ```bash
-cd backend
-# Create virtual environment (optional but recommended)
-python -m venv venv
-# Windows: venv\Scripts\activate
-# Mac/Linux: source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the server
-python main.py
-# Server will start at http://localhost:8000
-```
-
-### 2. Frontend Setup (Flutter)
-
-```bash
-# Get dependencies
+# Frontend
+cd university_scheduler
 flutter pub get
-
-# Run the app
-# Android/iOS/Desktop:
 flutter run
 
-# Web:
-flutter run -d chrome
+# Backend
+cd backend
+pip install -r requirements.txt
+python main.py
 ```
 
-## Usage Guide
-1. **Professors**: Add professors with their availability references.
-2. **Modules**: Create modules (courses) and assign them to professors.
-3. **Classes**: Create student groups/classes and enroll them in modules.
-4. **Generate**: Go to the "Generate Schedule" tab and click the button.
-5. **View**: Explore the generated timetable in the "Timetable" tab.
+---
 
-## Troubleshooting
-- **Connection Error**: If running on Android Emulator, ensure `baseUrl` in `lib/utils/constants.dart` is `http://10.0.2.2:8000`. For physical devices, use your computer's local IP.
-- **Solver Error**: If scheduling fails, try reducing constraints (e.g., add more available hours or reduce sessions per week).
+## 🇫🇷 Version Française
+
+### Aperçu
+
+University Scheduler est une application de planification d'emplois du temps avec un frontend Flutter et un backend Python. Elle gère la planification des cours, l'allocation des salles, l'affectation des professeurs et génère des emplois du temps sans conflits avec export PDF.
+
+### Fonctionnalités
+
+- **Génération d'Emploi du Temps** : Création automatique de plannings sans conflits
+- **Gestion des Cours** : Ajouter des cours, professeurs et salles
+- **Allocation des Salles** : Attribution intelligente basée sur la capacité
+- **Export PDF** : Générer des emplois du temps imprimables en PDF
+- **Code Couleur** : Différenciation visuelle des cours (flutter_colorpicker)
+- **Validation de Formulaires** : Validation robuste des entrées (flutter_form_builder)
+- **API Backend** : Backend Python pour les algorithmes de planification
+
+### Stack Technique
+
+| Composant | Technologie |
+|-----------|------------|
+| Frontend | Flutter (Dart) |
+| Backend | Python |
+| Gestion d'état | Provider |
+| Formulaires | flutter_form_builder |
+| Export PDF | pdf + printing |
+| API | package HTTP |
+| Modèles de données | json_serializable + equatable |
+
+### Démarrage Rapide
+
+```bash
+# Frontend
+cd university_scheduler
+flutter pub get
+flutter run
+
+# Backend
+cd backend
+pip install -r requirements.txt
+python main.py
+```
+
+---
+
+## License
+
+MIT
